@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KMUTNB Stadium 94 — Web 3D Digital Twin (Lab 03)</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viewport"></canvas>
+
+      <!-- 3D-Projected HTML Telemetry Label -->
+      <div id="telemetry-label" class="telemetry-label hidden" aria-hidden="true">
+        <div class="telemetry-dot"></div>
+        <div class="telemetry-content">
+          <div class="telemetry-title">CENTER-FIELD CAT ACTUATOR</div>
+          <div class="telemetry-value" id="telemetry-angle">Yaw: 0.0° | Speed: 45 RPM</div>
+          <div class="telemetry-status" id="telemetry-status">ONLINE • SPINNING</div>
+        </div>
+      </div>
+
+      <!-- Top Header HUD -->
+      <header class="hud-header">
+        <div class="brand">
+          <span class="badge">010123219 • LAB 03</span>
+          <h1>KMUTNB Stadium 94 Digital Twin</h1>
+          <p class="subtitle">Calibrated 2.0m GLB • ACESFilmic • RoomEnvironment IBL</p>
+        </div>
+
+        <div class="controls-bar">
+          <button id="btn-camera-toggle" class="btn btn-primary" type="button">
+            Camera: Perspective
+          </button>
+          <button id="btn-articulation-toggle" class="btn" type="button">
+            Pause Joint
+          </button>
+          <button id="btn-reset-view" class="btn" type="button">
+            Reset View
+          </button>
+        </div>
+      </header>
+
+      <!-- Camera POV & Time-of-Day Control Panel -->
+      <section class="viewport-controls" aria-label="Camera POV and Time of Day">
+        <div class="control-card">
+          <div class="control-card-header">
+            <h2>Camera POV</h2>
+            <span class="hint" id="pov-active-label">Overview</span>
+          </div>
+          <div class="pov-grid" id="pov-buttons">
+            <button class="btn btn-pov active" data-pov="overview" type="button">Overview</button>
+            <button class="btn btn-pov" data-pov="on-field" type="button">On Field</button>
+            <button class="btn btn-pov" data-pov="on-stair" type="button">On Stair</button>
+            <button class="btn btn-pov" data-pov="on-stand" type="button">On Stand</button>
+            <button class="btn btn-pov" data-pov="team-bench" type="button">Team Bench</button>
+            <button class="btn btn-pov" data-pov="behind-goal" type="button">Behind Goal</button>
+            <button class="btn btn-pov" data-pov="cat-closeup" type="button">Cat Close-Up</button>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="control-card-header">
+            <h2>Time &amp; Lighting</h2>
+            <span class="time-badge" id="time-display">12:00 • Daylight</span>
+          </div>
+          <input
+            id="time-slider"
+            class="time-slider"
+            type="range"
+            min="0"
+            max="24"
+            step="0.25"
+            value="12"
+            aria-label="Time of day"
+          />
+          <div class="time-presets">
+            <button class="btn btn-time" data-time="6" type="button">Dawn</button>
+            <button class="btn btn-time active" data-time="12" type="button">Noon</button>
+            <button class="btn btn-time" data-time="17.75" type="button">Sunset</button>
+            <button class="btn btn-time" data-time="21" type="button">Night</button>
+          </div>
+          <div class="stat-row lighting-status-row">
+            <span>Stand &amp; Floodlights</span>
+            <strong id="stand-light-status">Standby (Daylight)</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inspector Panel (Raycast Picking) -->
+      <aside class="inspector-panel" id="inspector-panel">
+        <div class="panel-header">
+          <h2>Part Inspector</h2>
+          <span class="hint">&lt;5px click to pick</span>
+        </div>
+        <div id="inspector-body" class="inspector-body">
+          <p class="empty-state">
+            Click any stadium structure (pitch, floodlights, grandstand, goals, scoreboard, or center-field cat) to inspect telemetry and lerp-focus camera.
+          </p>
+        </div>
+        <div class="panel-footer">
+          <div class="stat-row">
+            <span>Calibrated Max Extent</span>
+            <strong id="stat-extent">—</strong>
+          </div>
+          <div class="stat-row">
+            <span>Active Camera</span>
+            <strong id="stat-camera">Perspective Orbit</strong>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Loading Overlay -->
+      <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p id="loading-text">Loading stadium &amp; cat models…</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
